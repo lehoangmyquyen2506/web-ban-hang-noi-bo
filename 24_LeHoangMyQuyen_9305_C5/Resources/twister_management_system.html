@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Quản lý Bán hàng - Twister</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-logo {
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .company-subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .system-title {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .system-description {
+            font-size: 1.1em;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            transform: scale(1.05);
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 2px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: #4ecdc4;
+        }
+
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-card h3::before {
+            content: '🔧';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .feature-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #4ecdc4;
+        }
+
+        .feature-details.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            background: rgba(255, 255, 255, 0.8);
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #4ecdc4;
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateX(5px);
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: #4ecdc4;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .login-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .login-info h4 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .login-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .login-table th, .login-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .login-table th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: bold;
+        }
+
+        .welcome-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .welcome-section p {
+            font-size: 1.2em;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .system-title {
+                font-size: 2em;
+            }
+
+            .company-logo {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="company-logo">🌪️ TWISTER</div>
+            <div class="company-subtitle">Công ty Nước Giải Khát Twister</div>
+            <h1 class="system-title">Hệ thống Quản lý Bán hàng</h1>
+            <p class="system-description">
+                Giải pháp quản lý toàn diện cho doanh nghiệp nước giải khát, 
+                hỗ trợ quản lý bán hàng, kho hàng và khách hàng một cách hiệu quả
+            </p>
+        </header>
+
+        <div class="main-nav">
+            <button class="nav-btn active" onclick="showSection('welcome')">🏠 Trang chủ</button>
+            <button class="nav-btn" onclick="showSection('login')">🔐 1.1 Đăng nhập</button>
+            <button class="nav-btn" onclick="showSection('manager')">👔 1.2 Quản lý</button>
+            <button class="nav-btn" onclick="showSection('employee')">👨‍💼 1.3 Nhân viên</button>
+        </div>
+
+        <!-- Welcome Section -->
+        <div id="welcome" class="content-section active">
+            <div class="welcome-section">
+                <h2>Chào mừng đến với Hệ thống Quản lý Twister!</h2>
+                <p>
+                    Hệ thống được thiết kế đặc biệt cho công ty nước giải khát Twister, 
+                    cung cấp các tính năng quản lý toàn diện từ bán hàng, kho hàng đến khách hàng. 
+                    Với giao diện thân thiện và dễ sử dụng, hệ thống giúp tối ưu hóa quy trình 
+                    làm việc và nâng cao hiệu quả kinh doanh.
+                </p>
+                <button class="cta-button" onclick="showSection('login')">
+                    Khám phá hệ thống 🚀
+                </button>
+            </div>
+        </div>
+
+        <!-- Login Section -->
+        <div id="login" class="content-section">
+            <h2 class="section-title">🔐 1.1 Giao diện Đăng nhập</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card" onclick="toggleDetails('login-interface')">
+                    <h3>Giao diện Đăng nhập</h3>
+                    <p>Giao diện đơn giản, trực quan và thân thiện với người dùng</p>
+                    <div id="login-interface" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Textbox Tên đăng nhập: Nhập tên tài khoản</li>
+                            <li>Textbox Mật khẩu: Nhập mật khẩu bảo mật</li>
+                            <li>Nút Đăng nhập: Xác thực thông tin</li>
+                            <li>Nút Quên mật khẩu: Khôi phục tài khoản</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('user-roles')">
+                    <h3>Phân quyền Người dùng</h3>
+                    <p>Hệ thống phân quyền rõ ràng theo vai trò</p>
+                    <div id="user-roles" class="feature-details">
+                        <ul class="feature-list">
+                            <li><strong>Quản lý:</strong> Toàn quyền truy cập hệ thống</li>
+                            <li><strong>Nhân viên:</strong> Quyền hạn giới hạn theo nghiệp vụ</li>
+                            <li>Quản lý sản phẩm, đơn hàng, tồn kho</li>
+                            <li>Quản lý người dùng, báo cáo thống kê</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('forgot-password')">
+                    <h3>Khôi phục Mật khẩu</h3>
+                    <p>Tính năng quên mật khẩu với xác thực OTP</p>
+                    <div id="forgot-password" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Nhập địa chỉ email để nhận OTP</li>
+                            <li>Xác minh OTP được gửi qua email</li>
+                            <li>Nhập mật khẩu mới và xác nhận</li>
+                            <li>Cập nhật mật khẩu an toàn</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-info">
+                <h4>📋 Tài khoản mẫu được cấp sẵn:</h4>
+                <table class="login-table">
+                    <thead>
+                        <tr>
+                            <th>Vai trò</th>
+                            <th>Tên đăng nhập</th>
+                            <th>Mật khẩu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Quản lý (Admin)</td>
+                            <td>QL001</td>
+                            <td>2005</td>
+                        </tr>
+                        <tr>
+                            <td>Nhân viên (User)</td>
+                            <td>ND001</td>
+                            <td>001</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Manager Section -->
+        <div id="manager" class="content-section">
+            <h2 class="section-title">👔 1.2 Giao diện Quản lý</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card" onclick="toggleDetails('admin-dashboard')">
+                    <h3>Trang chủ Admin</h3>
+                    <p>Trung tâm điều hành toàn bộ hệ thống</p>
+                    <div id="admin-dashboard" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Hiển thị tên và icon đại diện Admin</li>
+                            <li>Hiển thị ngày giờ hiện hành</li>
+                            <li>Truy cập tất cả chức năng hệ thống</li>
+                            <li>Quản lý kho hàng, khách hàng, bán hàng</li>
+                            <li>Xem báo cáo thống kê doanh thu</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('admin-privileges')">
+                    <h3>Form Đặc quyền Admin</h3>
+                    <p>Các module quản lý dành riêng cho Admin</p>
+                    <div id="admin-privileges" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Quản lý thống kê doanh thu</li>
+                            <li>Quản lý người dùng và tài khoản</li>
+                            <li>Danh sách chứng từ bán hàng</li>
+                            <li>Danh sách phiếu xuất kho</li>
+                            <li>Danh sách sản phẩm trong kho</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('statistics')">
+                    <h3>Thống kê Doanh thu</h3>
+                    <p>Báo cáo chi tiết về doanh thu</p>
+                    <div id="statistics" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Thống kê doanh thu theo sản phẩm</li>
+                            <li>Thống kê doanh thu theo nhân viên</li>
+                            <li>Thống kê doanh thu theo khách hàng</li>
+                            <li>Sắp xếp doanh thu từ cao xuống thấp</li>
+                            <li>Lọc và xuất báo cáo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('user-management')">
+                    <h3>Quản lý Người dùng</h3>
+                    <p>Quản lý tài khoản và phân quyền</p>
+                    <div id="user-management" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Thêm người dùng mới với vai trò</li>
+                            <li>Chỉnh sửa thông tin người dùng</li>
+                            <li>Xóa tài khoản người dùng</li>
+                            <li>Mã nhân viên tự động sinh</li>
+                            <li>Phân quyền truy cập chức năng</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('sales-documents')">
+                    <h3>Quản lý Chứng từ Bán hàng</h3>
+                    <p>Quản lý toàn bộ chứng từ bán hàng</p>
+                    <div id="sales-documents" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Xem chi tiết chứng từ bán hàng</li>
+                            <li>Chỉnh sửa số lượng và giá tiền</li>
+                            <li>Tạo chứng từ mới từ dữ liệu có sẵn</li>
+                            <li>Xóa chứng từ bán hàng</li>
+                            <li>Tìm kiếm và lọc chứng từ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('export-receipts')">
+                    <h3>Quản lý Phiếu Xuất</h3>
+                    <p>Quản lý phiếu xuất kho hàng</p>
+                    <div id="export-receipts" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Hiển thị danh sách phiếu xuất</li>
+                            <li>Xem chi tiết phiếu xuất</li>
+                            <li>Tạo phiếu xuất từ chứng từ bán hàng</li>
+                            <li>Xóa phiếu xuất và cập nhật kho</li>
+                            <li>Tự động truyền thông tin</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employee Section -->
+        <div id="employee" class="content-section">
+            <h2 class="section-title">👨‍💼 1.3 Giao diện Nhân viên</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card" onclick="toggleDetails('employee-dashboard')">
+                    <h3>Trang chủ Nhân viên</h3>
+                    <p>Không gian làm việc chính của nhân viên</p>
+                    <div id="employee-dashboard" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Hiển thị tên nhân viên đang đăng nhập</li>
+                            <li>Icon riêng biệt cho nhân viên</li>
+                            <li>Vô hiệu hóa chức năng Admin</li>
+                            <li>Truy cập chức năng theo phân quyền</li>
+                            <li>Quản lý kho hàng và khách hàng</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('employee-privileges')">
+                    <h3>Form Đặc quyền Nhân viên</h3>
+                    <p>Tập trung vào nghiệp vụ hàng ngày</p>
+                    <div id="employee-privileges" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Báo cáo đơn bán hàng cá nhân</li>
+                            <li>Danh sách chứng từ bán hàng</li>
+                            <li>Danh sách phiếu xuất</li>
+                            <li>Danh sách sản phẩm trong kho</li>
+                            <li>Bố cục trực quan, dễ sử dụng</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('employee-reports')">
+                    <h3>Báo cáo Nhân viên</h3>
+                    <p>Theo dõi kết quả làm việc cá nhân</p>
+                    <div id="employee-reports" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Tìm kiếm báo cáo theo mã nhân viên</li>
+                            <li>Tạo báo cáo mới từ chứng từ</li>
+                            <li>Tự động sinh mã báo cáo</li>
+                            <li>Xóa báo cáo không cần thiết</li>
+                            <li>Hiển thị số đơn và tổng tiền</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('customer-management')">
+                    <h3>Quản lý Khách hàng</h3>
+                    <p>Quản lý thông tin khách hàng</p>
+                    <div id="customer-management" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Xem danh sách khách hàng chi tiết</li>
+                            <li>Thêm khách hàng mới</li>
+                            <li>Sửa thông tin khách hàng</li>
+                            <li>Xóa khách hàng</li>
+                            <li>Mã khách hàng tự động tăng</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('sales-tracking')">
+                    <h3>Theo dõi Bán hàng</h3>
+                    <p>Quản lý chứng từ và phiếu xuất</p>
+                    <div id="sales-tracking" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Xem chứng từ bán hàng cá nhân</li>
+                            <li>Chi tiết sản phẩm và giá</li>
+                            <li>Theo dõi phiếu xuất kho</li>
+                            <li>Kiểm tra tồn kho sản phẩm</li>
+                            <li>Hỗ trợ nghiệp vụ bán hàng</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card" onclick="toggleDetails('support-features')">
+                    <h3>Tính năng Hỗ trợ</h3>
+                    <p>Các tính năng bổ sung cho nhân viên</p>
+                    <div id="support-features" class="feature-details">
+                        <ul class="feature-list">
+                            <li>Trợ giúp và hướng dẫn sử dụng</li>
+                            <li>Đổi ngôn ngữ giao diện</li>
+                            <li>Đổi mật khẩu cá nhân</li>
+                            <li>Đăng xuất an toàn</li>
+                            <li>Giải đáp thắc mắc</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        function toggleDetails(detailId) {
+            const details = document.getElementById(detailId);
+            if (details.classList.contains('active')) {
+                details.classList.remove('active');
+            } else {
+                // Close all other details in the same section
+                const allDetails = details.closest('.content-section').querySelectorAll('.feature-details');
+                allDetails.forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                
+                // Open clicked details
+                details.classList.add('active');
+            }
+        }
+
+        // Add click animation to cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
